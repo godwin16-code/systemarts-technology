@@ -7,8 +7,45 @@
     --color-1: #E6D927;
     --color-2: #4A1A8D;
 }
-/* Large screen header layout and search bar styling */
 
+@media (min-width: 400px) {
+    .main-sub-banner{
+        max-width: 400px;
+        margin: auto;
+    }
+}
+/* Large screen header layout and search bar styling */
+@media (min-width: 651px) {
+    .main-sub-banner {
+        display: flex;
+        gap: 22px;
+        max-width: 770px;
+    }
+
+    .label h1 {
+        font-size: 3rem;
+    }
+
+    .label p {
+        font-size: 1.5rem;
+    }
+
+    .label strong {
+        font-size: 2rem;
+    }
+
+    .label button {
+        font-size: 1.5rem;
+        background-color: var(--Primary-color);
+        padding: 12px 14px;
+        margin-top: 12px;
+        text-decoration: none;
+    }
+
+    .offset-banner {
+        display: flex;
+    }
+}
 @media (min-width: 750px) {
 
     /* discount */
@@ -58,6 +95,24 @@
 
     .desktop-search-bar button {
         height: 45px;
+    }
+
+    .bottom-header-placeholder {
+        padding: 0 18px;
+    }
+
+    .hero {
+        padding: 12px 30px;
+    }
+
+    .hero-2 {
+        margin: 28px;
+        justify-content: center;
+        gap: 80px;
+    }
+
+    .categories h2 {
+        padding: 0 24px;
     }
     
 }
@@ -213,7 +268,50 @@
         font-family: var(--Body-font);
     }
 
+    .hero {
+        display: flex;
+        justify-content: space-between;
+        gap: 28px;
+        width: 100%;
+        padding: 12px 30px 12px 40px;
+    }
 
+    .label h1 {
+        letter-spacing: 1px;
+        font-size: 2.2rem;
+    }
+
+    .label strong {
+        font-size: 1.7rem;
+    }
+
+    .label button {
+        background-color: var(--Primary-color);
+        padding: 12px 18px;
+        text-decoration: none;
+        font-size: 1.2rem;
+        letter-spacing: 0.8px;
+        margin-top: 12px;
+        transition: 0.8s;
+    }
+
+    .main-sub-banner {
+        flex-direction: column;
+        margin: 0;
+        padding: 0;
+        gap: 0;
+        width: 47%;
+    }
+
+    .slide {
+        height: auto;
+        width: 50%;
+        margin-top: 8px;
+    }
+
+    .bottom-header-placeholder {
+        padding: 0;
+    }    
 }
 
 
@@ -256,5 +354,59 @@
 
     .menu-overlay {
         display: none;
+    }
+
+    .hero-2 {
+        margin-left: 40px;
+        padding: 30px 0;
+        overflow-x: hidden;
+        overflow-y: hidden;
+    }
+
+    .feature-item {
+        margin-left: 20px;
+    }
+
+    .feature-title {
+        font-weight: 480;
+    }
+
+    .cards {
+        padding-left: 14px;
+    }
+
+    .offset-banner {
+        padding: 0 32px;
+    }
+
+}
+
+@media (min-width: 480px) {
+    .card {
+        min-width: 33.333%;
+    }
+}
+
+@media (min-width: 575px) {
+    .card {
+        min-width: 25%;
+    }
+}
+
+@media (min-width: 768px) {
+    .card{
+        min-width: 20%;
+    }
+}
+
+@media (min-width: 989px) {
+    .card {
+        min-width: 16.8%;
+    }
+}
+
+@media (min-width: 1100px) {
+    .card {
+        min-width: 14.29%;
     }
 }

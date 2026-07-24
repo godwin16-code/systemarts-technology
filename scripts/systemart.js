@@ -102,8 +102,20 @@ const cards = document.querySelector(".cards");
 const card = document.querySelectorAll(".card");
 const dotsContainer = document.querySelector(".dots");
 
-const cardsPerPage = 2;
-const totalPages = Math.ceil(card.length / cardsPerPage);
+// Function to get cards per page based on screen width
+function getCardsPerPage() {
+    const width = window.innerWidth;
+    if (width >= 900) {
+        return 4;
+    } else if (width >= 600) {
+        return 3;
+    } else {
+        return 2;
+    }
+}
+
+let cardsPerPage = getCardsPerPage();
+let totalPages = Math.ceil(card.length / cardsPerPage);
 
 let currentIndex = 0;
 
@@ -122,33 +134,35 @@ for(let i = 0; i < totalPages; i++){
 
 }
 
-const dots = document.querySelectorAll(".dot");
-
 // Update slider
 function updateSlider(){
-
+    const currentDots = document.querySelectorAll(".dot");
+    
     cards.style.transform = `translateX(-${currentIndex * 100}%)`;
 
-    dots.forEach(dot=>{
+    currentDots.forEach(dot=>{
         dot.classList.remove("active");
     });
 
-    dots[currentIndex].classList.add("active");
-
+    if(currentDots[currentIndex]) {
+        currentDots[currentIndex].classList.add("active");
+    }
 }
 
-// Click dots
-dots.forEach((dot,index)=>{
-
-    dot.addEventListener("click",()=>{
-
-        currentIndex = index;
-
-        updateSlider();
-
+// Function to attach dot event listeners
+function attachDotListeners() {
+    const currentDots = document.querySelectorAll(".dot");
+    
+    currentDots.forEach((dot, index) => {
+        dot.addEventListener("click", () => {
+            currentIndex = index;
+            updateSlider();
+        });
     });
+}
 
-});
+// Click dots - Initial setup
+attachDotListeners();
 
 // Swipe Support
 let startX = 0;
@@ -192,6 +206,34 @@ slider.addEventListener("touchend",(e)=>{
 
     }
 
+});
+
+// Handle window resize for responsive categories
+window.addEventListener('resize', () => {
+    const newCardsPerPage = getCardsPerPage();
+    if (newCardsPerPage !== cardsPerPage) {
+        cardsPerPage = newCardsPerPage;
+        totalPages = Math.ceil(card.length / cardsPerPage);
+        currentIndex = 0;
+        
+        // Clear existing dots
+        dotsContainer.innerHTML = '';
+        
+        // Recreate dots for new page count
+        for(let i = 0; i < totalPages; i++){
+            const dot = document.createElement("span");
+            dot.classList.add("dot");
+            if(i === 0){
+                dot.classList.add("active");
+            }
+            dotsContainer.appendChild(dot);
+        }
+        
+        // Reattach dot event listeners
+        attachDotListeners();
+        
+        updateSlider();
+    }
 });
 
 // View All //
@@ -278,21 +320,45 @@ backButtons.forEach(button=>{
 });
 
 // Currency Options //
-const currencyBtn = document.getElementById("currencyBtn");
-const currencyMenu = document.querySelector(".dropdown-menu");
-const chevron = currencyBtn.querySelector(".chevron");
+// Select all dropdowns
+const dropdowns = document.querySelectorAll(".dropdown");
 
-currencyBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
+dropdowns.forEach(dropdown => {
 
-    currencyMenu.classList.toggle("show");
-    // Rotate Chevron //
-    chevron.classList.toggle("rotate");
+    const button = dropdown.querySelector(".menu-btn");
+    const menu = dropdown.querySelector(".dropdown-menu");
+    const chevron = dropdown.querySelector(".chevron");
+
+    button.addEventListener("click", (e) => {
+
+        e.stopPropagation();
+
+        // Close all other dropdowns
+        dropdowns.forEach(item => {
+
+            if (item !== dropdown) {
+                item.querySelector(".dropdown-menu").classList.remove("show");
+                item.querySelector(".chevron").classList.remove("rotate");
+            }
+
+        });
+
+        // Toggle current dropdown
+        menu.classList.toggle("show");
+        chevron.classList.toggle("rotate");
+
+    });
+
 });
 
-// Close Currency Options when clicking outside // 
+// Close all dropdowns when clicking anywhere outside
 document.addEventListener("click", () => {
-    currencyMenu.classList.remove("show");
-    // Rotate Chevron //
-    chevron.classList.remove("rotate");
+
+    dropdowns.forEach(dropdown => {
+
+        dropdown.querySelector(".dropdown-menu").classList.remove("show");
+        dropdown.querySelector(".chevron").classList.remove("rotate");
+
+    });
+
 });
