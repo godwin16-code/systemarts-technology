@@ -9,6 +9,7 @@
     <meta name="description" content="Experience the best of technology">
     <link rel="stylesheet" href="styles/normalize.css">
     <link rel="stylesheet" href="styles/systemart.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
     <link rel="stylesheet" href="styles/systemart-large.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,6 +18,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
     <script src="scripts/systemart.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
 </head>
 <body>
@@ -65,13 +67,12 @@
 
             <!-- Logo -->
             <div class="logo">
-                <img src="systemart-asssets/images/logo.webp" alt="Logo">
-                <span class="logo-name">SYSTEMARTS</span>
+                <img src="systemart-asssets/images/logo-1.webp" alt="Logo">
             </div>
 
             <!-- Search bar for desktop -->
             <div class="search-bar desktop-search-bar">
-                <input type="search" placeholder="Search">
+                <input type="search" id="sbtn" placeholder="Search">
                 <button>
                     <img src="systemart-asssets/icon/search-svgrepo-com.svg" alt="search-icon">
                 </button>
@@ -92,7 +93,7 @@
                     <img src="systemart-asssets/icon/account-svgrepo-com.svg" alt="account">
                 </a>
 
-                <a href="#" class="icon">
+                <a href="#" class="icon wishlist">
                     <img src="systemart-asssets/icon/love-svgrepo-com.svg" alt="favourite">
                     <span class="badge">0</span>
                 </a>
@@ -446,6 +447,9 @@
                 </div>
             </div>
         </section>
+
+
+        
         <section class="hero-2">
             <!-- <div class="feature-scroll" id="featScroll"> -->
                 <div class="feature-item">
@@ -481,54 +485,17 @@
                 <div class="scrollbar-thumb" id="scrollThumb"></div>
             </div>
         </section>
+
+
         <section class="categories">
             <h2>Most Popular Categories</h2>
             <div class="categories-slider">
-                <div class="cards">
-                    <div class="card">
-                        <img src="systemart-asssets/images/cat-1.avif" alt="Apple-Ipad">
-                        <h3>Apple Ipad </h3>
-                        <p>(5 Items)</p>
-                    </div>
-                    <div class="card">
-                        <img src="systemart-asssets/images/cat-2.avif" alt="Smart Speaker">
-                        <h3>Smart Speaker</h3>
-                        <p>(7 Items)</p>
-                    </div>
-                    <div class="card">
-                        <img src="systemart-asssets/images/cat-3.avif" alt="Game Console">
-                        <h3>Game Console</h3>
-                        <p>(5 Items)</p>
-                    </div>
-                    <div class="card">
-                        <img src="systemart-asssets/images/cat-4.webp" alt="Pro Air pods">
-                        <h3>Pro Air Pods</h3>
-                        <p>(9 Items)</p>
-                    </div>
-                    <div class="card">
-                        <img src="systemart-asssets/images/cat-5.avif" alt="Smart Watch">
-                        <h3>Smart Watch</h3>
-                        <p>(12 Items)</p>
-                    </div>
-                    <div class="card">
-                        <img src="systemart-asssets/images/cat-6.webp" alt="Gear Camera">
-                        <h3>Gear 360 Camera</h3>
-                        <p>(8 Items)</p>
-                    </div>
-                    <div class="card">
-                        <img src="systemart-asssets/images/cat-7.avif" alt="Headphone">
-                        <h3>Headphone</h3>
-                        <p>(3 Items)</p>
-                    </div>
-                    <div class="card">
-                        <img src="systemart-asssets/images/cat-8.avif" alt="Gaming Mouse">
-                        <h3>Gaming Mouse</h3>
-                        <p>(4 Items)</p>
-                    </div>
-                </div>
+                <div class="cards" id="categoriesCards"></div>
             </div>
             <div class="dots"></div>
         </section>
+
+
         <section class="offset-banner">
             <div class="offset-img">
                 <img src="systemart-asssets/images/offer-banner-1.webp" alt="offset banner">
@@ -538,7 +505,56 @@
                 <p>Perfect Fit to Band 5 and 6: Replacement Strap Only.</p>
             </div>
         </section>
-        <section></section>
+
+        <section class="products-by-category">
+            <h2>Products By Category</h2>
+
+            <div class="tabs">
+                <button class="active">Gadgets</button>
+                <button>Accessories</button>
+                <button>Smart Phones</button>
+            </div>
+
+            <div class="swiper productSwiper">
+               <div class="swiper-wrapper" id="productCardsWrapper"></div>
+
+               <div class="product-navigation">
+
+                    <!-- Previous -->
+                    <button class="product-prev" aria-label="Previous products">
+
+                        <svg width="24" height="24" viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round">
+
+                            <polyline points="15 18 9 12 15 6"></polyline>
+
+                        </svg>
+
+                    </button>
+
+                    <!-- Next -->
+                    <button class="product-next" aria-label="Next products">
+
+                        <svg width="24" height="24" viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round">
+
+                            <polyline points="9 18 15 12 9 6"></polyline>
+
+                        </svg>
+
+                    </button>
+
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer>On Construction.....</footer>

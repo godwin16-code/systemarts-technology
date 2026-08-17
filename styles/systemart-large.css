@@ -23,7 +23,7 @@
     }
 
     .label h1 {
-        font-size: 3rem;
+        font-size: 3rem
     }
 
     .label p {
@@ -44,6 +44,16 @@
 
     .offset-banner {
         display: flex;
+    }
+
+    .products-by-category h2 {
+        position: relative;
+        top: 37px;
+    }
+
+    .products-by-category .tabs {
+        justify-content: flex-end;
+        position: relative;
     }
 }
 @media (min-width: 750px) {
@@ -67,12 +77,7 @@
     }
 
     .logo img {
-        width: 60px;
-        font-weight: 900;
-    }
-
-    .logo-name {
-        font-size: 1.6rem;
+        width: 240px;
     }
 
     .search-bar {
@@ -113,6 +118,14 @@
 
     .categories h2 {
         padding: 0 24px;
+    }
+
+    .product-card p {
+        display: block;
+        overflow: visible;
+        text-overflow: initial;
+        -webkit-line-clamp: unset;
+        line-clamp: unset;
     }
     
 }
@@ -236,6 +249,7 @@
         font-size: 14px;
         color: #000;
         opacity: 0.9;
+        letter-spacing: 0.23px;
     }
     
     .bottom-header .flash-sale{
@@ -316,6 +330,10 @@
 
 
 @media (min-width: 1270px) {
+
+    .top-header {
+        padding: 35px 40px;
+    }
     main {
         position: relative;
         overflow: visible;
@@ -376,7 +394,11 @@
     }
 
     .offset-banner {
-        padding: 0 32px;
+        padding: 0 40px;
+    }
+
+    .products-by-category {
+        padding: 12px 40px;
     }
 
 }
