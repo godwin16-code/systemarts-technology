@@ -127,6 +127,20 @@
         -webkit-line-clamp: unset;
         line-clamp: unset;
     }
+
+    .sub-banner2 {
+        flex-direction: row;
+        padding: 1px 20px;
+    }
+
+    .sub-banner2 .p-content h2 {
+        font-size: clamp(0.75rem, 1.8vw, 1.9rem);
+    }
+
+    .sub-banner2 .p-content p {
+        font-size: clamp(0.5rem, 0.8vw, 2rem);
+    }
+
     
 }
 
