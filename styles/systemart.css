@@ -953,6 +953,25 @@ nav ul li a:hover {
     font-family: var(--Heading-font);
 }
 
+.products-by-category.pro-deals-week > h2 {
+    position: static;
+    top: auto;
+    padding: 0 0 24px 0;
+    font-family: var(--Heading-font);
+    letter-spacing: 0.8px;
+    font-style: oblique;
+}
+
+.products-by-category.featured-products > h2 {
+    position: static;
+    top: auto;
+    padding-bottom: 24px;
+}
+
+.products-by-category.pro-deals-week {
+    margin-top: 40px;
+}
+
 .tabs {
     display: flex;
     gap: 25px;
@@ -1216,6 +1235,7 @@ nav ul li a:hover {
     max-width: 750px;
     overflow: hidden;
     border-radius: 8px;
+    border: 1px solid transparent;
     margin: 0 auto;
     width: 100%;
 }
@@ -1224,6 +1244,7 @@ nav ul li a:hover {
 .sub-banner2 .p-image img {
     display: block;
     width: 100%;
+    transition: .6s ease-in-out;
 }
 
 .sub-banner2 .p-content {
@@ -1255,3 +1276,63 @@ nav ul li a:hover {
 .p-image:nth-of-type(2) .p-content {
     color: #000;
 }
+
+.pro-deals-week {margin-top: 18px;}
+
+.p-deals {border: var(--Primary-color) 2px solid; border-radius: 8px; height: 350px;}
+
+.p-deals .product-card {
+    display: flex;
+    border: none;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+}
+
+.p-deals .swiper-slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.p-deals .countdown-timer {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0 8px 12px;
+    color: var(--Tertiary-color);
+    font-family: var(--Heading-font);
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    border: 2px solid #eee;
+    padding: 12px;
+}
+
+.p-deals .countdown-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 32px;
+}
+
+.p-deals .countdown-unit small {
+    color: #666;
+    font-family: var(--Body-font);
+    font-size: 9px;
+    font-weight: 400;
+}
+.p-deals .product-card .p-deals-img {width: 200px; align-items: center; justify-content: center; display: flex; border: #eee 1.5px solid; border-radius: 8px;}
+
+.p-deals .product-card img {width: 100%; background: none; border: none;}
+
+.p-deals .product-card:hover {transform: none; box-shadow: none;}
+
+.p-deals .product-card .p-deals-text {height: 100%; width: 50%; justify-content: center; display: flex; flex-direction: column; gap: 4px;}
+
+.p-deals .product-card .p-deals-text h4 {border: none;}
+
+

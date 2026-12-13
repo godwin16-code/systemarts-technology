@@ -1,5 +1,7 @@
-import { categoriesData, productCardsData } from "./products.js";
+import { productCardsData } from "./products.js";
+import { renderCountdown, setupCountdownTimers } from "./countdown.js";
 
+// Product-card state and shared action-button markup.
 const productIconMarkup = `
     <div class="product-icons">
         <button class="product-action-btn" data-action="love" type="button" aria-label="Add to wishlist">
@@ -18,6 +20,7 @@ const productIconMarkup = `
 
 let activeTab = "Gadgets";
 
+// Add shared wishlist and compare controls to rendered product cards.
 function addProductActionIcons() {
     document.querySelectorAll(".product-card").forEach((card) => {
         if (!card.querySelector(".product-icons")) {
@@ -26,6 +29,7 @@ function addProductActionIcons() {
     });
 }
 
+// Build the product rating icons for each card.
 function renderStars(rating) {
     return Array.from({ length: 5 }, (_, index) => `
         <svg class="star ${index < rating ? "filled" : ""}" viewBox="0 0 24 24">
@@ -34,40 +38,38 @@ function renderStars(rating) {
     `).join("");
 }
 
+// Render both product carousels; countdown markup is limited to the deals carousel.
 function renderProductCards() {
-    const wrapper = document.querySelector(".productSwiper .swiper-wrapper");
-    if (!wrapper) return;
+    const wrappers = document.querySelectorAll(".productSwiper .swiper-wrapper");
+    if (!wrappers.length) return;
 
-    wrapper.innerHTML = (productCardsData[activeTab] || []).map((product, index) => `
-        <div class="swiper-slide">
-            <div class="product-card">
-                ${product.isSoldOut ? '<p class="sold-out">Sold Out</p>' : ""}
-                <img src="${product.image}" alt="${product.alt}">
-                <h4>${product.brand}</h4>
-                <p>${product.title}</p>
-                <div class="rating">${renderStars(product.rating)}</div>
-                <div class="price">${product.price}</div>
-                <button data-index="${index}" ${product.isSoldOut ? "disabled" : ""}>${product.buttonLabel}</button>
+    const products = productCardsData[activeTab] || [];
+    wrappers.forEach((wrapper) => {
+        const showCountdowns = Boolean(wrapper.closest(".p-deals"));
+        wrapper.innerHTML = products.map((product, index) => `
+            <div class="swiper-slide">
+                <div class="product-card">
+                    ${product.isSoldOut ? '<p class="sold-out">Sold Out</p>' : ""}
+                    <div class="p-deals-img">
+                        <img src="${product.image}" alt="${product.alt}">
+                    </div>    
+                    <div class="p-deals-text">
+                        <h4>${product.brand}</h4>
+                        <p>${product.title}</p>
+                        <div class="rating">${renderStars(product.rating)}</div>
+                        <div class="price">${product.price}</div>
+                        ${showCountdowns ? renderCountdown(product) : ""}
+                        <button data-index="${index}" ${product.isSoldOut ? "disabled" : ""}>${product.buttonLabel}</button>
+                    </div>
+                </div>
             </div>
-        </div>
-    `).join("");
+        `).join("");
+    });
 
     addProductActionIcons();
 }
 
-function renderCategories() {
-    const cards = document.getElementById("categoriesCards");
-    if (!cards) return;
-
-    cards.innerHTML = categoriesData.map((category) => `
-        <div class="card">
-            <img src="${category.image}" alt="${category.alt}">
-            <h3>${category.title}</h3>
-            <p>(${category.items})</p>
-        </div>
-    `).join("");
-}
-
+// Filter product cards when a category tab is selected.
 function setupTabs() {
     document.querySelectorAll(".tabs button").forEach((button) => {
         button.addEventListener("click", () => {
@@ -79,6 +81,7 @@ function setupTabs() {
     });
 }
 
+// Handle wishlist and compare actions on product cards.
 function setupProductActions() {
     document.addEventListener("click", (event) => {
         const loveButton = event.target.closest("[data-action=\"love\"]");
@@ -94,78 +97,37 @@ function setupProductActions() {
     });
 }
 
-function setupCategoriesSlider() {
-    const slider = document.querySelector(".categories-slider");
-    const cards = document.getElementById("categoriesCards");
-    const dotsContainer = document.querySelector(".dots");
-    if (!slider || !cards || !dotsContainer) return;
-
-    let startX = 0;
-    let currentIndex = 0;
-    let cardsPerPage = getCardsPerPage();
-
-    function getTotalPages() {
-        return Math.ceil(cards.children.length / cardsPerPage);
-    }
-
-    function updateSlider() {
-        const totalPages = getTotalPages();
-        currentIndex = Math.min(currentIndex, Math.max(totalPages - 1, 0));
-        cards.style.transform = `translateX(-${currentIndex * 100}%)`;
-        dotsContainer.innerHTML = Array.from({ length: totalPages }, (_, index) => `
-            <button class="dot ${index === currentIndex ? "active" : ""}" data-page="${index}" type="button" aria-label="Show category page ${index + 1}"></button>
-        `).join("");
-    }
-
-    function getCardsPerPage() {
-        if (window.innerWidth >= 900) return 4;
-        if (window.innerWidth >= 600) return 3;
-        return 2;
-    }
-
-    dotsContainer.addEventListener("click", (event) => {
-        const dot = event.target.closest("[data-page]");
-        if (!dot) return;
-        currentIndex = Number(dot.dataset.page);
-        updateSlider();
-    });
-
-    slider.addEventListener("touchstart", (event) => {
-        startX = event.touches[0].clientX;
-    });
-
-    slider.addEventListener("touchend", (event) => {
-        const distance = startX - event.changedTouches[0].clientX;
-        if (distance > 50 && currentIndex < getTotalPages() - 1) currentIndex++;
-        if (distance < -50 && currentIndex > 0) currentIndex--;
-        updateSlider();
-    });
-
-    window.addEventListener("resize", () => {
-        const newCardsPerPage = getCardsPerPage();
-        if (newCardsPerPage !== cardsPerPage) {
-            cardsPerPage = newCardsPerPage;
-            updateSlider();
-        }
-    });
-
-    updateSlider();
-}
-
+// Initialize each product carousel with its own controls and responsive layout.
 function setupSwiper() {
-    if (typeof Swiper !== "function" || !document.querySelector(".productSwiper")) return;
+    if (typeof Swiper !== "function") return;
 
-    new Swiper(".productSwiper", {
-        slidesPerView: 2,
-        spaceBetween: 20,
-        navigation: { nextEl: ".product-next", prevEl: ".product-prev" },
-        breakpoints: { 600: { slidesPerView: 3 }, 768: { slidesPerView: 4 }, 1024: { slidesPerView: 5 }, 1400: { slidesPerView: 6 } }
+    document.querySelectorAll(".productSwiper").forEach((swiperElement) => {
+        const isDealsCarousel = swiperElement.classList.contains("p-deals");
+
+        new Swiper(swiperElement, {
+            slidesPerView: 2,
+            spaceBetween: 20,
+            grabCursor: true,
+            navigation: {
+                nextEl: swiperElement.querySelector(".product-next"),
+                prevEl: swiperElement.querySelector(".product-prev")
+            },
+            breakpoints: isDealsCarousel
+                ? { 300: { slidesPerView: 1 }, 850: { slidesPerView: 2 } }
+                : {
+                    300: { slidesPerView: 2.09 },
+                    600: { slidesPerView: 3 },
+                    768: { slidesPerView: 4 },
+                    1024: { slidesPerView: 5.06 },
+                    1400: { slidesPerView: 6 }
+                }
+        });
     });
 }
 
+// Initialize product rendering and behavior.
 renderProductCards();
-renderCategories();
 setupTabs();
 setupProductActions();
-setupCategoriesSlider();
 setupSwiper();
+setupCountdownTimers();
