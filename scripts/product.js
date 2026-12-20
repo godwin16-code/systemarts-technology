@@ -1,4 +1,8 @@
-import { productCardsData } from "./products.js";
+import {
+    dealsProductCardsData,
+    featuredProductCardsData,
+    productCardsData
+} from "./products.js";
 import { renderCountdown, setupCountdownTimers } from "./countdown.js";
 
 // Product-card state and shared action-button markup.
@@ -21,8 +25,8 @@ const productIconMarkup = `
 let activeTab = "Gadgets";
 
 // Add shared wishlist and compare controls to rendered product cards.
-function addProductActionIcons() {
-    document.querySelectorAll(".product-card").forEach((card) => {
+function addProductActionIcons(container) {
+    container.querySelectorAll(".product-card").forEach((card) => {
         if (!card.querySelector(".product-icons")) {
             card.insertAdjacentHTML("afterbegin", productIconMarkup);
         }
@@ -38,15 +42,12 @@ function renderStars(rating) {
     `).join("");
 }
 
-// Render both product carousels; countdown markup is limited to the deals carousel.
-function renderProductCards() {
-    const wrappers = document.querySelectorAll(".productSwiper .swiper-wrapper");
-    if (!wrappers.length) return;
+// Render one carousel, limiting countdown markup to the Deals Of The Week section.
+function renderProductCards(wrapper, products) {
+    if (!wrapper) return;
 
-    const products = productCardsData[activeTab] || [];
-    wrappers.forEach((wrapper) => {
-        const showCountdowns = Boolean(wrapper.closest(".p-deals"));
-        wrapper.innerHTML = products.map((product, index) => `
+    const showCountdowns = Boolean(wrapper.closest(".p-deals"));
+    wrapper.innerHTML = products.map((product, index) => `
             <div class="swiper-slide">
                 <div class="product-card">
                     ${product.isSoldOut ? '<p class="sold-out">Sold Out</p>' : ""}
@@ -63,20 +64,33 @@ function renderProductCards() {
                     </div>
                 </div>
             </div>
-        `).join("");
-    });
+    `).join("");
 
-    addProductActionIcons();
+    addProductActionIcons(wrapper);
+}
+
+// Render the category carousel using only the currently selected tab.
+function renderCategoryProducts() {
+    const wrapper = document.querySelector(".category-products .swiper-wrapper");
+    renderProductCards(wrapper, productCardsData[activeTab] || []);
+}
+
+// Render section-specific inventories separately from category tab updates.
+function renderFeaturedAndDealsProducts() {
+    const featuredWrapper = document.querySelector(".featured-products .swiper-wrapper");
+    const dealsWrapper = document.querySelector(".pro-deals-week .swiper-wrapper");
+    renderProductCards(featuredWrapper, featuredProductCardsData);
+    renderProductCards(dealsWrapper, dealsProductCardsData);
 }
 
 // Filter product cards when a category tab is selected.
 function setupTabs() {
-    document.querySelectorAll(".tabs button").forEach((button) => {
+    document.querySelectorAll(".category-products .tabs button").forEach((button) => {
         button.addEventListener("click", () => {
-            document.querySelectorAll(".tabs button").forEach((tab) => tab.classList.remove("active"));
+            document.querySelectorAll(".category-products .tabs button").forEach((tab) => tab.classList.remove("active"));
             button.classList.add("active");
             activeTab = button.textContent.trim();
-            renderProductCards();
+            renderCategoryProducts();
         });
     });
 }
@@ -126,7 +140,8 @@ function setupSwiper() {
 }
 
 // Initialize product rendering and behavior.
-renderProductCards();
+renderCategoryProducts();
+renderFeaturedAndDealsProducts();
 setupTabs();
 setupProductActions();
 setupSwiper();

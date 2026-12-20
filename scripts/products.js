@@ -132,3 +132,7 @@ export const productCardsData = {
         }
     ]
 };
+
+// Keep these section inventories independent from the category-tab selection.
+export const featuredProductCardsData = productCardsData.Gadgets.map((product) => ({ ...product }));
+export const dealsProductCardsData = productCardsData.Gadgets.map((product) => ({ ...product }));

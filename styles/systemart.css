@@ -965,7 +965,7 @@ nav ul li a:hover {
 .products-by-category.featured-products > h2 {
     position: static;
     top: auto;
-    padding-bottom: 24px;
+    padding: 22px 0 18px 0;
 }
 
 .products-by-category.pro-deals-week {
@@ -1335,4 +1335,50 @@ nav ul li a:hover {
 
 .p-deals .product-card .p-deals-text h4 {border: none;}
 
+.sub-banner3 .p-image {
+    max-height: none;
+    container-type: inline-size;
+}
 
+.sub-banner3 .p-image:first-child {
+    width: 90%;
+}
+
+.sub-banner3 .p-image img {
+    height: auto;
+    width: 100%;
+    display: block;
+}
+
+.sub-banner3 .p-image .sub-banner-label {
+    top: 50%;
+    bottom: auto;
+    right: -8%;
+    left: auto;
+    width: 56%;
+    max-width: 88%;
+    transform: translateY(-50%);
+}
+
+.sub-banner3 .p-image .white {color: #fff; font-size: 14px; letter-spacing: 0.5px;}
+
+.sub-banner3 .p-image .sub-banner-label h1 {
+    font-size: clamp(0.7rem, 4cqw, 2.1rem);
+    line-height: 1.1;
+}
+
+.sub-banner3 .p-image .sub-banner-label p {
+    font-size: clamp(0.6rem, 2.5cqw, 1rem);
+}
+
+.sub-banner3 .p-image .sub-banner-label button {
+    background: none;
+    color: #fff;
+    border: none;
+    padding: clamp(2px, 0.8cqw, 8px) 0;
+    font-size: clamp(0.65rem, 2.1cqw, 0.95rem);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.sub-banner3 .yel { background: goldenrod;}
