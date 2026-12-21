@@ -4,6 +4,12 @@
     --Tertiary-color: #ED2929;
     --color-1: #E6D927;
     --color-2: #4A1A8D;
+    --color-3: #555555;
+    --color-4: #111827;
+    --color-5: #1d4ed8;
+    --color-6: #6b7280;
+    --background-color1: #f3f4f6;
+    --box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
     --Heading-font: 'Inter';
     --Body-font: 'Roboto';
     --spacing-1: 8px;
@@ -1382,3 +1388,44 @@ nav ul li a:hover {
 }
 
 .sub-banner3 .yel { background: goldenrod;}
+
+.categories .categories-slider .clientsReview {
+    align-items: stretch;
+}
+
+.categories .clientsReview .review-card {
+    box-sizing: border-box;
+    flex: 0 0 calc(100% - 20px);
+    margin: 0 10px;
+    padding: 28px 32px;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    box-shadow: var(--box-shadow);
+}
+
+@media (min-width: 850px) {
+    .categories .clientsReview .review-card {
+        flex-basis: calc(33.333% - 20px);
+    }
+}
+
+.categories .review-card .quote {font-size: 16px; font-family: var(--Heading-font); font-weight: 700; margin-bottom: 12px; color: var(--color-4);}
+
+.categories .review-card .body {font-size: 14px; font-family: var(--Body-font); color: var(--color-3); line-height: 1.6; margin-top: 24px;}
+
+.categories .review-card .author {display: flex; align-items: center; gap: 16px;}
+
+.categories .review-card .author .avatar {width: 52px; height: 52px; border-radius: 50%; object-fit: cover; background-color: var(--background-color1);}
+
+.categories .review-card .author .author-info {display: flex; flex-direction: column;}
+
+.categories .review-card .author .name {font-weight: 500; font-size: 15px; color: var(--Primary-color); margin-bottom: 4px; font-family: var(--Heading-font);}
+
+.categories .review-card .author .role {font-size: 13px; color: var(--color-6); font-family: var(--Body-font);}
+
+.categories .clrvw {margin-top: 12px;}
+
+.categories .title {
+    text-align: center;
+    font-style: italic;
+}

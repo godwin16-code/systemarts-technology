@@ -14,11 +14,12 @@ function renderCategories() {
     `).join("");
 }
 
-// Control category paging, touch swipes, and responsive page counts.
-function setupCategoriesSlider() {
-    const slider = document.querySelector(".categories-slider");
-    const cards = document.getElementById("categoriesCards");
-    const dotsContainer = document.querySelector(".dots");
+// Control carousel paging, touch swipes, and responsive page counts.
+export function setupCategoriesSlider(section, getCardsPerPage = getCategoryCardsPerPage) {
+    if (!section) return;
+    const slider = section.querySelector(".categories-slider");
+    const cards = slider && slider.querySelector(".cards");
+    const dotsContainer = section.querySelector(".dots");
     if (!slider || !cards || !dotsContainer) return;
 
     let startX = 0;
@@ -34,14 +35,8 @@ function setupCategoriesSlider() {
         currentIndex = Math.min(currentIndex, Math.max(totalPages - 1, 0));
         cards.style.transform = `translateX(-${currentIndex * 100}%)`;
         dotsContainer.innerHTML = Array.from({ length: totalPages }, (_, index) => `
-            <button class="dot ${index === currentIndex ? "active" : ""}" data-page="${index}" type="button" aria-label="Show category page ${index + 1}"></button>
+            <button class="dot ${index === currentIndex ? "active" : ""}" data-page="${index}" type="button" aria-label="Show page ${index + 1}"></button>
         `).join("");
-    }
-
-    function getCardsPerPage() {
-        if (window.innerWidth >= 900) return 4;
-        if (window.innerWidth >= 600) return 3;
-        return 2;
     }
 
     dotsContainer.addEventListener("click", (event) => {
@@ -73,6 +68,12 @@ function setupCategoriesSlider() {
     updateSlider();
 }
 
+function getCategoryCardsPerPage() {
+    if (window.innerWidth >= 900) return 4;
+    if (window.innerWidth >= 600) return 3;
+    return 2;
+}
+
 // Reveal the "View All" label while a category card is being interacted with.
 function setupCategoryCardHover() {
     document.querySelectorAll(".categories-slider .card").forEach((card) => {
@@ -99,5 +100,6 @@ function setupCategoryCardHover() {
 }
 
 renderCategories();
-setupCategoriesSlider();
+const categoryCards = document.getElementById("categoriesCards");
+if (categoryCards) setupCategoriesSlider(categoryCards.closest(".categories"));
 setupCategoryCardHover();
