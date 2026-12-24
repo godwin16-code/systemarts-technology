@@ -1,7 +1,10 @@
 import {
     dealsProductCardsData,
     featuredProductCardsData,
-    productCardsData
+    latestProductCardsData,
+    productCardsData,
+    topBrandsCardsData,
+    bottomBrandsCardsData
 } from "./products.js";
 import { renderCountdown, setupCountdownTimers } from "./countdown.js";
 
@@ -75,12 +78,14 @@ function renderCategoryProducts() {
     renderProductCards(wrapper, productCardsData[activeTab] || []);
 }
 
-// Render section-specific inventories separately from category tab updates.
-function renderFeaturedAndDealsProducts() {
-    const featuredWrapper = document.querySelector(".featured-products .swiper-wrapper");
+// Render the featured, deals, and latest product carousels.
+function renderProductCarousels() {
+    const featuredWrapper = document.querySelector(".featured-product-section .swiper-wrapper");
     const dealsWrapper = document.querySelector(".pro-deals-week .swiper-wrapper");
+    const latestWrapper = document.querySelector(".latest-products .swiper-wrapper");
     renderProductCards(featuredWrapper, featuredProductCardsData);
     renderProductCards(dealsWrapper, dealsProductCardsData);
+    renderProductCards(latestWrapper, latestProductCardsData);
 }
 
 // Filter product cards when a category tab is selected.
@@ -139,10 +144,25 @@ function setupSwiper() {
     });
 }
 
+function populateMarquee(elementId, brandList) {
+    const track = document.getElementById(elementId);
+
+    const duplicatedList = [...brandList, ...brandList];
+
+    track.innerHTML = duplicatedList.map((brand) => `
+        <div class="brand-card" title="${brand.name}">
+            <img src="${brand.logo}" alt="${brand.name}"/>
+        </div>
+    `)
+    .join("");
+}
+
 // Initialize product rendering and behavior.
 renderCategoryProducts();
-renderFeaturedAndDealsProducts();
+renderProductCarousels();
 setupTabs();
 setupProductActions();
 setupSwiper();
 setupCountdownTimers();
+populateMarquee("top-row", topBrandsCardsData);
+populateMarquee("bottom-row", bottomBrandsCardsData);
